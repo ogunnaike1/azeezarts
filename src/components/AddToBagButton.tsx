@@ -22,7 +22,9 @@ export function AddToBagButton({
   const label = !purchasable
     ? artwork.status === "Sold"
       ? "Sold — enquire about similar"
-      : "Reserved — join the waitlist"
+      : artwork.status === "Reserved"
+        ? "Reserved — join the waitlist"
+        : "Enquire about price"
     : inBag
       ? "In your bag — view"
       : "Add to bag";
@@ -41,13 +43,15 @@ export function AddToBagButton({
         if (!purchasable) {
           window.open(
             whatsappLink(
-              `Hello Azeezarts, I saw "${artwork.title}" on your website${
-                artwork.status === "Sold" ? " (sold)" : " (reserved)"
-              }. ${
-                artwork.status === "Sold"
-                  ? "Could you paint something similar for me?"
-                  : "Please add me to the waitlist."
-              }`,
+              artwork.status === "Available"
+                ? `Hello Azeezarts, I am interested in buying "${artwork.title}". Could you tell me the price and size?\n${window.location.origin}/works/${artwork.slug}`
+                : `Hello Azeezarts, I saw "${artwork.title}" on your website${
+                    artwork.status === "Sold" ? " (sold)" : " (reserved)"
+                  }. ${
+                    artwork.status === "Sold"
+                      ? "Could you paint something similar for me?"
+                      : "Please add me to the waitlist."
+                  }`,
             ),
             "_blank",
             "noopener,noreferrer",

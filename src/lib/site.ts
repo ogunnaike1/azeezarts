@@ -11,10 +11,10 @@ export const site = {
    * replace the fallback below. Every "order", "enquire" and "commission"
    * button on the site opens a chat with this number.
    */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "2340000000000",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "2347051445782",
   studios: ["14 Ikoyi Crescent, Lagos", "Rua da Boavista 48, Lisbon"],
   description:
-    "Paintings of interiors half-dissolved by light — rooms remembered rather than seen. Originals, commissions and studio news from Azeezarts.",
+    "Art that speaks beyond appearance. Azeezarts Originals is a Nigerian art brand creating expressive paintings that explore identity, beauty, emotion and the human experience.",
 };
 
 /** A wa.me link that opens a chat with the studio, message pre-filled. */
@@ -34,7 +34,7 @@ export const nav = [
 export const socials = [
   { label: "Instagram", href: "https://instagram.com" },
   { label: "Facebook", href: "https://facebook.com" },
-  { label: "TikTok", href: "https://tiktok.com" },
+  { label: "TikTok", href: "https://www.tiktok.com/@azeezarts" },
   { label: "WhatsApp", href: whatsappLink("Hello Azeezarts, I would like to know more about your paintings.") },
 ] as const;
 
@@ -139,9 +139,9 @@ export const commissionSteps = [
 ];
 
 export const commissionSizes = [
-  { name: "Intimate", dims: "24 × 30 in · 61 × 76 cm", price: "from $2,800" },
-  { name: "Standard", dims: "36 × 48 in · 91 × 122 cm", price: "from $5,400" },
-  { name: "Statement", dims: "48 × 60 in · 122 × 152 cm", price: "from $9,200" },
+  { name: "Intimate", dims: "24 × 30 in · 61 × 76 cm", price: "from ₦4,200,000" },
+  { name: "Standard", dims: "36 × 48 in · 91 × 122 cm", price: "from ₦8,100,000" },
+  { name: "Statement", dims: "48 × 60 in · 122 × 152 cm", price: "from ₦13,800,000" },
   { name: "Architectural", dims: "Bespoke, up to 96 in", price: "on request" },
 ];
 

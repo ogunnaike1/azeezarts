@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PhotoSlot } from "@/components/PhotoSlot";
-import { artistPortrait, studioShots, timeline } from "@/lib/site";
+import { artistPortrait, studioPortrait, studioShots, timeline } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Azeez is a painter working between Lagos and Lisbon, making interiors half-dissolved by light. Biography, studio practice and exhibition history.",
+    "Ogunnaike Azeezat (Azeezat Arts) is a Nigerian painter exploring identity, beauty and emotion through figurative work and portraiture. Biography and practice.",
 };
 
 export default function AboutPage() {
@@ -15,35 +15,66 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About the artist"
-        title="Painting the spaces between memory and emotion."
+        title="Painting identity, beauty and emotion."
         size="medium"
       />
 
       <section className="shell py-[clamp(60px,8vw,120px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-[clamp(34px,5vw,90px)]">
-          <Reveal>
+          <Reveal className="flex flex-col gap-3.5">
+            <PhotoSlot
+              {...studioPortrait}
+              label="Azeezat in the studio"
+              sizes="(max-width: 1000px) 100vw, 46vw"
+            />
             <PhotoSlot
               {...artistPortrait}
+              label="At the easel"
               sizes="(max-width: 1000px) 100vw, 46vw"
             />
           </Reveal>
 
           <Reveal delay={0.12}>
             <p className="m-0 font-display text-[clamp(20px,2.2vw,29px)] leading-[1.45]">
-              Azeez is a painter working between Lagos and Lisbon. Their
-              canvases hold interiors half-dissolved by light — rooms remembered
-              rather than seen.
+              Ogunnaike Azeezat, professionally known as Azeezat Arts, is a
+              Nigerian visual artist born on 12 March 2006 in Ijebu-Ode, Ogun
+              State.
             </p>
             <p className="mt-7 text-[15px] font-light leading-[1.9] text-ink-soft">
-              Trained first as an architect, they came to painting through
-              drawing buildings that no longer existed. That habit persists: the
-              compositions are built like rooms, with weight, threshold and air.
-              They work in thin oil glazes over cold-pressed linen, letting each
-              layer dry for days so the colour beneath keeps breathing through.
+              Her artistic journey is driven by a passion for visual expression
+              and an interest in exploring the relationship between art,
+              identity, culture and human experience.
             </p>
             <p className="mt-5 text-[15px] font-light leading-[1.9] text-ink-soft">
-              Their work has been shown in Lagos, London, Lisbon and New York, and
-              is held in private collections across nine countries.
+              She studied at Tai Solarin Federal University of Education
+              (TASUED) from 2022 to 2026, earning a Bachelor&rsquo;s degree in
+              Education, specialising in Creative Arts. Her academic background,
+              combined with independent artistic exploration and engagement with
+              fellow artists, has shaped her creative practice and understanding
+              of visual art.
+            </p>
+            <p className="mt-5 text-[15px] font-light leading-[1.9] text-ink-soft">
+              Working primarily in painting, Azeezat explores figurative
+              representation, portraiture, colour, form and composition. Her
+              practice is particularly concerned with the representation of
+              human identity, beauty, emotion and everyday experience. She is
+              drawn to the expressive possibilities of the human figure,
+              especially the richness and complexity of dark skin tones, which
+              she explores through colour relationships, tonal variation and
+              visual interpretation.
+            </p>
+            <p className="mt-5 text-[15px] font-light leading-[1.9] text-ink-soft">
+              Her work seeks to communicate beyond physical appearance, inviting
+              viewers to engage with the emotional and cultural dimensions of
+              the people she portrays. Through her paintings, she aims to create
+              meaningful visual experiences that celebrate individuality, invite
+              reflection and foster a deeper appreciation of human expression.
+            </p>
+            <p className="mt-5 text-[15px] font-light leading-[1.9] text-ink-soft">
+              Selected works include <em>Sienna</em>, <em>Serenity</em>,{" "}
+              <em>Companion</em> and <em>Beauty in Black</em>, among others,
+              reflecting her evolving interests and continued exploration of
+              painting as a means of storytelling and expression.
             </p>
 
             <div className="mt-11 border-t border-line pt-7">

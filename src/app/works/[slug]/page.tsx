@@ -40,7 +40,10 @@ export default async function ArtworkPage({ params }: Params) {
     ["Medium", artwork.medium],
     ["Dimensions", artwork.dims],
     ["Series", artwork.series],
-    ["Framing", "Unframed, ready to hang"],
+    [
+      "Framing",
+      /framed/i.test(artwork.medium) ? "Framed" : "Unframed, ready to hang",
+    ],
   ];
 
   return (

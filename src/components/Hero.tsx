@@ -48,7 +48,7 @@ const FRAMES = [
   { x: 1.5, y: 4.3, rot: 5, scale: 0.65 },
 ];
 
-const LINES = ["Paintings of rooms", "remembered, never", "quite seen."];
+const LINES = ["Art that speaks", "beyond appearance."];
 
 const STATEMENT =
   "Painting the spaces between memory and emotion — in oil, pigment and quiet light.";
@@ -166,8 +166,9 @@ export function Hero() {
               transition={{ duration: 1, delay: 1.35, ease: EASE }}
               className="mt-5 max-w-[30em] text-[clamp(14px,1.1vw,16px)] font-light leading-[1.75] text-ink-soft"
             >
-              Interiors half-dissolved by light, painted slowly in oil and
-              pigment. Originals and commissions, made in Lagos and Lisbon.
+              Azeezarts Originals is a Nigerian art brand dedicated to creating
+              expressive paintings that explore identity, beauty, emotion and
+              the human experience.
             </motion.p>
 
             <motion.div

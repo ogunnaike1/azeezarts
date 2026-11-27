@@ -23,7 +23,7 @@ export type Artwork = {
   year: number;
   medium: string;
   dims: string;
-  /** Price in whole US dollars. Works that are not for sale use `null`. */
+  /** Price in whole Nigerian naira. Works that are not for sale use `null`. */
   price: number | null;
   category: ArtworkCategory;
   series: string;
@@ -56,7 +56,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
-    price: 1800,
+    price: 2_700_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -80,7 +80,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
-    price: 2200,
+    price: 3_300_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -104,7 +104,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "24 × 30 in · 61 × 76 cm",
-    price: 1500,
+    price: 2_250_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -128,7 +128,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "18 × 24 in · 46 × 61 cm",
-    price: 900,
+    price: 1_350_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -152,7 +152,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "36 × 24 in · 91 × 61 cm",
-    price: 2400,
+    price: 3_600_000,
     category: "Interior",
     series: "Scenes",
     status: "Available",
@@ -176,7 +176,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "18 × 24 in · 46 × 61 cm",
-    price: 1600,
+    price: 2_400_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -200,7 +200,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "12 × 16 in · 30 × 41 cm",
-    price: 700,
+    price: 1_050_000,
     category: "Portrait",
     series: "Portraits",
     status: "Available",
@@ -223,7 +223,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "20 × 30 in · 51 × 76 cm",
-    price: 1100,
+    price: 1_650_000,
     category: "Landscape",
     series: "Scenes",
     status: "Available",
@@ -246,7 +246,7 @@ export const artworks: Artwork[] = [
     year: 2025,
     medium: "Oil on canvas",
     dims: "16 × 20 in · 41 × 51 cm",
-    price: 800,
+    price: 1_200_000,
     category: "Portrait",
     series: "Portraits",
     status: "Available",
@@ -262,6 +262,52 @@ export const artworks: Artwork[] = [
     ],
     story:
       "Sunflowers and lilies grow around a quiet face on a field of cobalt blue. Signed and dated 2025.",
+  },
+  {
+    slug: "the-whisper",
+    title: "The Whisper",
+    year: 2025,
+    medium: "Mixed media on canvas",
+    dims: "Size on request",
+    price: null,
+    category: "Portrait",
+    series: "Figures",
+    status: "Available",
+    ratio: "1.497 / 1",
+    tone: "#d2522a",
+    pigment: "Cadmium orange",
+    images: [
+      {
+        url: "/artwork/the-whisper.jpg",
+        role: "primary",
+        alt: "Two elongated women built from short strokes of colour, one in a red dress and blue head wrap, the other in green and yellow leaning in to whisper, against an orange sky and blue hills",
+      },
+    ],
+    story:
+      "Two women lean together against an orange sky, one cupping a hand to whisper a secret. The figures are built from hundreds of short, rhythmic strokes, so the whole surface hums like woven cloth.",
+  },
+  {
+    slug: "lazy-afternoon",
+    title: "Lazy Afternoon",
+    year: 2025,
+    medium: "Oil on canvas",
+    dims: "Size on request",
+    price: null,
+    category: "Interior",
+    series: "Figures",
+    status: "Available",
+    ratio: "0.655 / 1",
+    tone: "#2f7a3a",
+    pigment: "Sap green",
+    images: [
+      {
+        url: "/artwork/lazy-afternoon.jpg",
+        role: "primary",
+        alt: "A woman in a blue denim outfit lies upside down on a pink sofa with her legs in the air, in a room with a green wall, yellow curtains, a blue rug and a low wooden table",
+      },
+    ],
+    story:
+      "A woman sprawls upside down across a pink sofa, legs kicked up toward the lamp, in a room of saturated greens, yellows and blues. A painting about rest, play and doing nothing at all.",
   },
   {
     slug: "little-one",
@@ -319,14 +365,19 @@ export const artworks: Artwork[] = [
     category: "Study",
     series: "Portraits",
     status: "Sold",
-    ratio: "1.778 / 1",
+    ratio: "1.36 / 1",
     tone: "#3f8fb0",
     pigment: "Cerulean",
     images: [
       {
-        url: "/artwork/two-of-us.jpg",
+        url: "/artwork/two-of-us-flat.jpg",
         role: "primary",
-        alt: "A framed coloured-pencil portrait of two smiling women side by side against a blue background, one in braids and one in a pink headband",
+        alt: "A coloured-pencil portrait of two women side by side against a blue background, one in braids and one in a pink headband",
+      },
+      {
+        url: "/artwork/two-of-us.jpg",
+        role: "in-situ",
+        alt: "The same coloured-pencil double portrait in an ornate gold frame",
       },
     ],
     story:
@@ -391,10 +442,10 @@ export function isPurchasable(artwork: Artwork): boolean {
 }
 
 export function formatPrice(price: number | null): string {
-  if (price === null) return "Not for sale";
-  return new Intl.NumberFormat("en-US", {
+  if (price === null) return "Price on request";
+  return new Intl.NumberFormat("en-NG", {
     style: "currency",
-    currency: "USD",
+    currency: "NGN",
     maximumFractionDigits: 0,
   }).format(price);
 }

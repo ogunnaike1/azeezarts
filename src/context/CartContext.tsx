@@ -8,7 +8,12 @@ import {
   useMemo,
   useState,
 } from "react";
-import { primaryImage, type Artwork } from "@/lib/artworks";
+import {
+  getArtwork,
+  isPurchasable,
+  primaryImage,
+  type Artwork,
+} from "@/lib/artworks";
 
 export type CartItem = {
   slug: string;
@@ -45,13 +50,14 @@ function readStoredItems(): CartItem[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is CartItem =>
-        typeof item === "object" &&
-        item !== null &&
-        typeof (item as CartItem).slug === "string" &&
-        typeof (item as CartItem).price === "number",
-    );
+    // Re-price from the catalogue so a bag saved before a price change (or a
+    // work that has since sold) never shows a stale amount.
+    return parsed.flatMap((item): CartItem[] => {
+      if (typeof item !== "object" || item === null) return [];
+      const artwork = getArtwork(String((item as CartItem).slug));
+      if (!artwork || !isPurchasable(artwork)) return [];
+      return [{ ...(item as CartItem), price: artwork.price as number }];
+    });
   } catch {
     return [];
   }
