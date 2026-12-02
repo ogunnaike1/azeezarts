@@ -6,7 +6,7 @@ import { site, socials } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Enquire about available works, commissions, press or a studio visit. Enquiries are answered personally within two working days.",
+    "Enquire about available works, commissions or press. Enquiries are answered personally within two working days.",
 };
 
 export default function ContactPage() {
@@ -19,7 +19,7 @@ export default function ContactPage() {
             Say hello
           </h1>
           <p className="mt-7 max-w-[32em] text-[15px] font-light leading-[1.85] text-ink-soft">
-            For available works, commissions, press or studio visits. Enquiries
+            For available works, commissions or press. Enquiries
             are answered personally, usually within two days.
           </p>
 

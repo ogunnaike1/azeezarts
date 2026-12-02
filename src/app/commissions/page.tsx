@@ -1,37 +1,18 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { CommissionForm } from "@/components/CommissionForm";
-import { Plate } from "@/components/Plate";
-import { artworks, plateAlt, primaryImage } from "@/lib/artworks";
 import { whatsappLink, commissionSizes, commissionSteps } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Commissions",
   description:
-    "Commission an original painting from Azeez. Four stages from conversation to crate, with sizes, timelines and starting prices.",
+    "Commission an original painting from Azeez. Four stages from conversation to delivery, with sizes and prices.",
 };
-
-const commissioned = artworks.filter((a) => a.status === "Sold");
 
 export default function CommissionsPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Commissions · 3 slots open for 2026"
-        title={
-          <>
-            A painting
-            <br />
-            made for
-            <br />
-            your room
-          </>
-        }
-        intro="Commissions begin with a conversation about the space, the light and what you want the painting to hold. Nothing is rushed; nothing is delivered until you have seen it."
-      />
-
-      <section className="shell py-[clamp(60px,8vw,120px)]">
+      <section className="shell pb-[clamp(60px,8vw,120px)] pt-[clamp(130px,15vw,220px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[clamp(24px,3vw,50px)] border-t border-line pt-9">
           {commissionSteps.map((step, i) => (
             <Reveal key={step.num} delay={i * 0.08}>
@@ -52,33 +33,11 @@ export default function CommissionsPage() {
         </div>
       </section>
 
-      <section className="shell pb-[clamp(60px,8vw,120px)]">
-        <h2 className="m-0 font-display text-[clamp(26px,3.2vw,42px)] tracking-[-0.01em]">
-          Recent commissions
-        </h2>
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[clamp(20px,2.6vw,40px)]">
-          {commissioned.map((work) => (
-            <div key={work.slug}>
-              <Plate
-                tone={work.tone}
-                src={primaryImage(work)?.url}
-                alt={plateAlt(work)}
-                ratio={work.ratio}
-              />
-              <p className="mt-3 font-display text-[19px]">{work.title}</p>
-              <p className="mt-1 text-[11.5px] font-light tracking-[0.05em] text-muted">
-                {work.medium}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="band py-[clamp(60px,8vw,120px)]">
         <div className="shell grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-[clamp(34px,5vw,84px)]">
           <div>
             <h2 className="m-0 font-display text-[clamp(26px,3.2vw,42px)] tracking-[-0.01em]">
-              Sizes &amp; investment
+              Sizes &amp; pricing
             </h2>
             <dl className="mt-8 m-0">
               {commissionSizes.map((size) => (
@@ -99,8 +58,8 @@ export default function CommissionsPage() {
               ))}
             </dl>
             <p className="mt-6 text-[12.5px] font-light leading-[1.8] text-muted">
-              Figures are a starting point and include a 30% studio deposit,
-              crated shipping and a certificate of authenticity.
+              Prices are per painting. Deposit and payment arrangements are
+              agreed with the studio before work begins.
             </p>
           </div>
 

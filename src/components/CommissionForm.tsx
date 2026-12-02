@@ -11,16 +11,10 @@ const TYPES = [
   "Interior / scene",
 ];
 const SIZES = [
-  "Intimate — 24 × 30 in",
-  "Standard — 36 × 48 in",
-  "Statement — 48 × 60 in",
-  "Architectural — bespoke",
-];
-const BUDGETS = [
-  "₦4,200,000 — ₦7,500,000",
-  "₦7,500,000 — ₦13,500,000",
-  "₦13,500,000 — ₦22,500,000",
-  "₦22,500,000 +",
+  "10 × 12 in — ₦50,000",
+  "20 × 24 in — ₦145,000",
+  "36 × 48 in — ₦360,000",
+  "36 × 60 in — ₦380,000",
 ];
 
 const FIELD_LABEL = "micro text-muted";
@@ -30,7 +24,6 @@ export function CommissionForm() {
     name: "",
     type: TYPES[0],
     size: SIZES[1],
-    budget: BUDGETS[0],
     timeline: "",
     message: "",
   });
@@ -49,7 +42,6 @@ export function CommissionForm() {
           `Name: ${form.name}`,
           `Type: ${form.type}`,
           `Size: ${form.size}`,
-          `Budget: ${form.budget}`,
           ...(form.timeline ? [`Timeline: ${form.timeline}`] : []),
           ...(form.message ? [``, `What I have in mind: ${form.message}`] : []),
           ``,
@@ -96,19 +88,6 @@ export function CommissionForm() {
           >
             {SIZES.map((s) => (
               <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-
-        <label className="flex flex-col gap-2">
-          <span className={FIELD_LABEL}>Budget range</span>
-          <select
-            value={form.budget}
-            onChange={(e) => set("budget")(e.target.value)}
-            className="field"
-          >
-            {BUDGETS.map((b) => (
-              <option key={b}>{b}</option>
             ))}
           </select>
         </label>

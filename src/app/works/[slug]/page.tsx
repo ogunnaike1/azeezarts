@@ -2,11 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArtworkViewer } from "@/components/ArtworkViewer";
-import { AddToBagButton } from "@/components/AddToBagButton";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import {
   artworks,
-  formatPrice,
   getArtwork,
   getRelated,
 } from "@/lib/artworks";
@@ -60,15 +58,10 @@ export default async function ArtworkPage({ params }: Params) {
           <ArtworkViewer artwork={artwork} />
 
           <div className="lg:sticky lg:top-[120px]">
-            <span className="eyebrow text-accent">
-              {artwork.status} · {artwork.category}
-            </span>
+            <span className="eyebrow text-accent">{artwork.category}</span>
             <h1 className="mt-4 font-display text-[clamp(34px,4.6vw,68px)] leading-[1.02] tracking-[-0.02em]">
               {artwork.title}
             </h1>
-            <p className="mt-6 font-mono text-[22px]">
-              {artwork.status === "Sold" ? "Sold" : formatPrice(artwork.price)}
-            </p>
 
             <dl className="mt-9 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3.5 border-y border-line py-7 text-[13.5px]">
               {facts.map(([term, value]) => (
@@ -84,7 +77,6 @@ export default async function ArtworkPage({ params }: Params) {
             </p>
 
             <div className="mt-10 flex max-w-[400px] flex-col gap-3">
-              <AddToBagButton artwork={artwork} />
               <a
                 href={whatsappLink(
                   `Hello Azeezarts, I would like to know more about "${artwork.title}" (${artwork.year}, ${artwork.dims}).`,
@@ -101,10 +93,6 @@ export default async function ArtworkPage({ params }: Params) {
               >
                 Request a similar commission
               </Link>
-              <p className="mt-2 text-[12px] font-light leading-[1.7] text-muted">
-                Worldwide shipping in a bespoke crate · Certificate of
-                authenticity · 14-day return
-              </p>
             </div>
           </div>
         </div>
@@ -116,7 +104,7 @@ export default async function ArtworkPage({ params }: Params) {
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[clamp(20px,2.6vw,40px)]">
           {related.map((work) => (
-            <ArtworkCard key={work.slug} artwork={work} showPrice={false} />
+            <ArtworkCard key={work.slug} artwork={work} />
           ))}
         </div>
       </section>

@@ -7,7 +7,7 @@ export default function Loading() {
       <PageHeader
         eyebrow="Originals · direct from the studio"
         title="Shop"
-        intro="Every painting listed here is a one-of-one original, photographed in daylight and shipped crated and insured."
+        intro="Every painting listed here is a one-of-one original, photographed in daylight."
       />
       <GallerySkeleton count={6} />
     </>

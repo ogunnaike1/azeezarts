@@ -6,12 +6,10 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { nav, socials } from "@/lib/site";
 import { Logo } from "@/components/Logo";
-import { useCart } from "@/context/CartContext";
 
 /** Fixed nav; it sheds its transparency once the page has scrolled. */
 export function Header() {
   const pathname = usePathname();
-  const { count, open } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -89,18 +87,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={open}
-              aria-label={`Open bag, ${count} ${count === 1 ? "work" : "works"}`}
-              className="flex cursor-pointer items-baseline gap-2 transition-colors duration-500 hover:text-accent"
-            >
-              <span className="text-[11px] uppercase tracking-[0.26em]">Bag</span>
-              <span className="min-w-[26px] border border-current py-[2px] text-center font-mono text-[11px] opacity-80">
-                {count}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}

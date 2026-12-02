@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, IBM_Plex_Mono, Jost } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/context/CartContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/CartDrawer";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { site } from "@/lib/site";
 
 const bodoni = Bodoni_Moda({
@@ -59,13 +56,9 @@ export default function RootLayout({
       <body
         className={`${bodoni.variable} ${jost.variable} ${plexMono.variable} antialiased`}
       >
-        <CartProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <CartDrawer />
-          <WhatsAppButton />
-        </CartProvider>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

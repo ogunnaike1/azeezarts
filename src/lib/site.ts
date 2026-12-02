@@ -3,7 +3,7 @@ export const site = {
   name: "Azeezarts",
   /** How the artist is referred to in running copy. */
   artist: "Azeez",
-  tagline: "Contemporary Painting",
+  tagline: "Originals",
   email: "studio@azeezarts.com",
   /**
    * WhatsApp number in international format, digits only (no +, spaces or
@@ -12,7 +12,10 @@ export const site = {
    * button on the site opens a chat with this number.
    */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "2347051445782",
-  studios: ["14 Ikoyi Crescent, Lagos", "Rua da Boavista 48, Lisbon"],
+  studios: [
+    "15, Okeolugbade Street, Off Igbeba Road",
+    "Ijebu Ode, Ogun State, Nigeria",
+  ],
   description:
     "Art that speaks beyond appearance. Azeezarts Originals is a Nigerian art brand creating expressive paintings that explore identity, beauty, emotion and the human experience.",
 };
@@ -53,60 +56,6 @@ export const heroSlugs = [
   "field-of-light",
 ] as const;
 
-export const quotes = [
-  {
-    text: "It arrived crated like a piece of furniture and hung like a window. Six months on, the room still organises itself around it.",
-    who: "Private collector, Copenhagen",
-  },
-  {
-    text: "Azeez paints the residue of a place rather than the place. You keep finding rooms in it you thought you had forgotten.",
-    who: "Adaeze Nwosu, curator",
-  },
-  {
-    text: "The commission process was unhurried and completely transparent. We saw it at every stage and it still surprised us.",
-    who: "Collectors, Lisbon",
-  },
-];
-
-export const studioStats = [
-  { value: "14", label: "Years painting" },
-  { value: "21", label: "Exhibitions" },
-  { value: "9", label: "Countries collected" },
-];
-
-export const timeline = [
-  {
-    year: "2026",
-    title: "Rooms Remembered — solo",
-    place: "Kó Gallery, Lagos",
-  },
-  {
-    year: "2025",
-    title: "Thresholds — solo",
-    place: "Galeria Foco, Lisbon",
-  },
-  {
-    year: "2025",
-    title: "Hand, Ground, Weather — group",
-    place: "Cromwell Place, London",
-  },
-  {
-    year: "2024",
-    title: "Sahel Residency",
-    place: "Ségou, Mali",
-  },
-  {
-    year: "2023",
-    title: "Inheritance — two-person",
-    place: "Tiwani Contemporary, Lagos",
-  },
-  {
-    year: "2021",
-    title: "Emerging Painter Prize, shortlist",
-    place: "Art X Lagos",
-  },
-];
-
 export const commissionSteps = [
   {
     num: "01",
@@ -126,23 +75,23 @@ export const commissionSteps = [
     num: "03",
     title: "The painting",
     body:
-      "Built in thin glazes with drying time between layers. Progress photographs arrive every fortnight; revisions are expected, not grudging.",
+      "Built in thin glazes with drying time between layers. You see the work as it develops, and revisions are welcome.",
     time: "Two to four months",
   },
   {
     num: "04",
-    title: "Crate and arrival",
+    title: "Packaging and delivery",
     body:
-      "Varnished, signed, photographed and packed in a bespoke crate with a certificate of authenticity. Insured, worldwide.",
+      "Once you approve the finished painting, it is varnished, signed and carefully packaged. Delivery is arranged with you.",
     time: "Two weeks",
   },
 ];
 
 export const commissionSizes = [
-  { name: "Intimate", dims: "24 × 30 in · 61 × 76 cm", price: "from ₦4,200,000" },
-  { name: "Standard", dims: "36 × 48 in · 91 × 122 cm", price: "from ₦8,100,000" },
-  { name: "Statement", dims: "48 × 60 in · 122 × 152 cm", price: "from ₦13,800,000" },
-  { name: "Architectural", dims: "Bespoke, up to 96 in", price: "on request" },
+  { name: "10 × 12 in", dims: "25 × 30 cm", price: "₦50,000" },
+  { name: "20 × 24 in", dims: "51 × 61 cm", price: "₦145,000" },
+  { name: "36 × 48 in", dims: "91 × 122 cm", price: "₦360,000" },
+  { name: "36 × 60 in", dims: "91 × 152 cm", price: "₦380,000" },
 ];
 
 /** A photograph slot: studio shots, the artist portrait, the social grid. */

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  formatPrice,
   plateAlt,
   primaryImage,
   type Artwork,
@@ -38,14 +37,9 @@ export function SelectedWorks({ works }: { works: Artwork[] }) {
                   />
                 )}
               </div>
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-[20px] leading-tight">
-                  {work.title}
-                </h3>
-                <span className="font-mono text-[12px] whitespace-nowrap text-muted">
-                  {work.status === "Sold" ? "Sold" : formatPrice(work.price)}
-                </span>
-              </div>
+              <h3 className="mt-4 font-display text-[20px] leading-tight">
+                {work.title}
+              </h3>
             </Link>
           );
         })}

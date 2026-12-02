@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Parallax, ScrubIn, Thread } from "@/components/Scroll";
 import { SelectedWorks } from "@/components/SelectedWorks";
-import { QuoteRotator } from "@/components/QuoteRotator";
 import { getFeatured } from "@/lib/artworks";
 import { PhotoSlot } from "@/components/PhotoSlot";
-import { studioPortrait, studioStats } from "@/lib/site";
+import { studioPortrait } from "@/lib/site";
 
 export default function HomePage() {
   const featured = getFeatured();
@@ -30,54 +29,13 @@ export default function HomePage() {
 
       {/* Studio */}
       <section className="overflow-hidden band py-[clamp(70px,9vw,140px)]">
-        <div className="shell grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-center gap-[clamp(30px,5vw,90px)]">
-          <Parallax speed={0.06}>
-            <ScrubIn x={-70} y={40} clip={30} scale={0.9}>
-              <PhotoSlot
-                {...studioPortrait}
-                sizes="(max-width: 1000px) 100vw, 46vw"
-              />
+        <div className="shell flex justify-center">
+          <Parallax speed={0.06} className="w-full max-w-[560px]">
+            <ScrubIn y={40} clip={30} scale={0.9}>
+              <PhotoSlot {...studioPortrait} sizes="(max-width: 600px) 100vw, 560px" />
             </ScrubIn>
           </Parallax>
-
-          <ScrubIn x={70} y={40} scale={1}>
-            <span className="eyebrow text-accent">The studio</span>
-            <h2 className="mt-5 font-display text-[clamp(30px,4.2vw,62px)] leading-[1.06] tracking-[-0.015em]">
-              A slow
-              <br />
-              conversation
-              <br />
-              with the surface
-            </h2>
-            <p className="mt-6 max-w-[36em] text-[15px] font-light leading-[1.85] text-ink-soft">
-              Mornings are for mixing — earth pigments, lead white, a little cold
-              wax. The painting is turned to the wall for weeks at a time, then
-              returned to. Nothing leaves the studio until it feels inevitable.
-            </p>
-            <dl className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-6 border-t border-line-soft pt-7">
-              {studioStats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="m-0">
-                    <span className="block font-display text-[34px] leading-none">
-                      {stat.value}
-                    </span>
-                    <span className="mt-2 block font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
-                      {stat.label}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </ScrubIn>
         </div>
-      </section>
-
-      {/* Collectors */}
-      <section className="shell py-[clamp(80px,10vw,150px)]">
-        <ScrubIn y={50} scale={0.9}>
-          <QuoteRotator />
-        </ScrubIn>
       </section>
 
       </Thread>

@@ -14,7 +14,6 @@ import {
 } from "framer-motion";
 import { artworks, plateAlt, primaryImage, type Artwork } from "@/lib/artworks";
 import { heroSlugs } from "@/lib/site";
-import { WordsReveal } from "@/components/Scroll";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -49,9 +48,6 @@ const FRAMES = [
 ];
 
 const LINES = ["Art that speaks", "beyond appearance."];
-
-const STATEMENT =
-  "Painting the spaces between memory and emotion — in oil, pigment and quiet light.";
 
 /** 0 → 1 across [from, to] of the scroll, eased, and held outside it. */
 function seg(p: number, from: number, to: number) {
@@ -110,10 +106,6 @@ export function Hero() {
   const on = !reduced;
   const heroTextY = useTransform(progress, (p) => (on ? -110 * seg(p, 0.04, 0.3) : 0));
   const heroTextOpacity = useTransform(progress, (p) => (on ? 1 - seg(p, 0.04, 0.26) : 1));
-  const statementOpacity = useTransform(progress, (p) => seg(p, 0.42, 0.55));
-  const wordsProgress = useTransform(progress, (p) => seg(p, 0.5, 0.82));
-  const noteOpacity = useTransform(progress, (p) => seg(p, 0.8, 0.92));
-  const noteY = useTransform(progress, (p) => 24 * (1 - seg(p, 0.8, 0.92)));
   const veil = useTransform(progress, (p) => 0.16 * seg(p, 0.85, 1));
 
   return (
@@ -187,30 +179,6 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {on && (
-            <motion.div
-              style={{ opacity: statementOpacity }}
-              className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
-            >
-              <WordsReveal
-                progress={wordsProgress}
-                text={STATEMENT}
-                className="m-0 max-w-[16em] font-display text-[clamp(26px,3.1vw,44px)] leading-[1.24] tracking-[-0.01em]"
-              />
-              <motion.div
-                style={{ opacity: noteOpacity, y: noteY }}
-                className="mt-8 flex max-w-[30em] flex-col items-center gap-3"
-              >
-                <span className="eyebrow text-accent">Studio note</span>
-                <p className="m-0 text-[14px] font-light leading-[1.8] text-ink-soft">
-                  Each canvas begins as a fragment — a half-remembered room, a
-                  gesture, the weight of afternoon. I work slowly, in layers,
-                  until the surface holds something that cannot quite be named.
-                </p>
-              </motion.div>
-            </motion.div>
-          )}
-
           {/* Dims as the next section closes over it. */}
           <motion.div
             aria-hidden
@@ -220,13 +188,6 @@ export function Hero() {
         </div>
       </section>
 
-      {!on && (
-        <section className="shell pt-[clamp(80px,11vw,160px)]">
-          <p className="m-0 max-w-[16em] font-display text-[clamp(26px,3.1vw,44px)] leading-[1.24] tracking-[-0.01em]">
-            {STATEMENT}
-          </p>
-        </section>
-      )}
     </>
   );
 }

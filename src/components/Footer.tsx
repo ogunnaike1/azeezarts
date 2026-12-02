@@ -12,8 +12,7 @@ export function Footer() {
             <Logo size={40} />
           </Link>
           <p className="mt-6 max-w-[30em] text-[14px] font-light leading-[1.85] text-linen/72">
-            Original paintings, commissions and studio news. Every work ships
-            crated and insured with a certificate of authenticity.
+            Original paintings, commissions and studio news.
           </p>
           <NewsletterForm />
         </div>

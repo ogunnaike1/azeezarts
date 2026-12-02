@@ -8,7 +8,6 @@ import { getArtwork } from "@/lib/artworks";
 const SUBJECTS = [
   "Purchase an available work",
   "Commission enquiry",
-  "Studio visit",
   "Press & exhibitions",
 ];
 

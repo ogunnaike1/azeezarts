@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PhotoSlot } from "@/components/PhotoSlot";
-import { artistPortrait, studioPortrait, studioShots, timeline } from "@/lib/site";
+import { artistPortrait, studioPortrait, studioShots } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -95,41 +95,6 @@ export default function AboutPage() {
               <PhotoSlot {...shot} sizes="(max-width: 700px) 50vw, 24vw" />
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section className="shell py-[clamp(70px,9vw,140px)]">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[clamp(30px,4vw,80px)]">
-          <div>
-            <h2 className="m-0 font-display text-[clamp(28px,3.4vw,48px)] tracking-[-0.01em]">
-              Exhibitions
-              <br />
-              &amp; journey
-            </h2>
-            <p className="mt-5 max-w-[26em] text-[14px] font-light leading-[1.8] text-muted">
-              Selected solo and group presentations, residencies and awards.
-            </p>
-          </div>
-
-          <ol className="m-0 list-none p-0">
-            {timeline.map((entry, i) => (
-              <Reveal as="li" key={`${entry.year}-${entry.title}`} delay={i * 0.05}>
-                <div className="grid grid-cols-[72px_1fr] gap-6 border-b border-line py-7 sm:grid-cols-[88px_1fr]">
-                  <span className="font-mono text-[12px] text-accent">
-                    {entry.year}
-                  </span>
-                  <div>
-                    <h3 className="m-0 font-display text-[clamp(18px,1.8vw,24px)] leading-tight">
-                      {entry.title}
-                    </h3>
-                    <p className="mt-1.5 text-[12.5px] tracking-[0.04em] text-muted">
-                      {entry.place}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
         </div>
       </section>
     </>
