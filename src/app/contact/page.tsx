@@ -16,7 +16,7 @@ export default function ContactPage() {
         <div>
           <span className="eyebrow text-accent">Contact</span>
           <h1 className="mt-5 font-display text-[clamp(38px,6vw,92px)] leading-none tracking-[-0.02em]">
-            Say hello
+            Welcome
           </h1>
           <p className="mt-7 max-w-[32em] text-[15px] font-light leading-[1.85] text-ink-soft">
             For available works, commissions or press. Enquiries
@@ -49,7 +49,7 @@ export default function ContactPage() {
               <dt className="micro mb-2 text-muted">Follow</dt>
               <dd className="m-0 flex flex-wrap gap-[18px] text-[14px]">
                 {socials.map((s) => (
-                  <a key={s.label} href={s.href} className="link-underline">
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline">
                     {s.label}
                   </a>
                 ))}

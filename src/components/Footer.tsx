@@ -45,6 +45,8 @@ export function Footer() {
               <a
                 key={s.label}
                 href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-mono text-[10px] uppercase tracking-[0.2em] text-khaki transition-colors duration-500 hover:text-khaki"
               >
                 {s.label}

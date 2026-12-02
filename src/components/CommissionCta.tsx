@@ -4,7 +4,7 @@ import { artworks, plateAlt, primaryImage } from "@/lib/artworks";
 import { whatsappLink } from "@/lib/site";
 
 /** Works painted to commission, shown as proof of what a commission looks like. */
-const examples = ["the-elder", "little-one", "two-of-us"]
+const examples = ["untitled", "two-of-us"]
   .map((slug) => artworks.find((a) => a.slug === slug))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
@@ -24,9 +24,9 @@ export function CommissionCta() {
             made for you?
           </h2>
           <p className="mt-6 max-w-[34em] text-[15px] font-light leading-[1.85] text-ink-soft">
-            Portraits of family and loved ones, gele portraits, landscapes and
-            scenes — painted in oil from your photographs. Send a photo and an
-            idea on WhatsApp and Azeez will reply with size, price and timeline.
+            Portraits, landscapes and scenes — painted from your photographs.
+            Send a photo and an idea on WhatsApp and Azeezat will reply with
+            size, price and timeline.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a

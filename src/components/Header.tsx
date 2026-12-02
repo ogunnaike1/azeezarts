@@ -140,7 +140,7 @@ export function Header() {
             ))}
             <div className="mt-9 flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
               {socials.map((s) => (
-                <a key={s.label} href={s.href}>
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
                   {s.label}
                 </a>
               ))}

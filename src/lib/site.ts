@@ -2,9 +2,9 @@ export const site = {
   /** Wordmark, rendered uppercase with tracking in the lockup. */
   name: "Azeezarts",
   /** How the artist is referred to in running copy. */
-  artist: "Azeez",
+  artist: "Azeezat",
   tagline: "Originals",
-  email: "studio@azeezarts.com",
+  email: "ogunnaikeomoowo@gmail.com",
   /**
    * WhatsApp number in international format, digits only (no +, spaces or
    * leading zeros), e.g. "2348012345678". Set NEXT_PUBLIC_WHATSAPP_NUMBER, or
@@ -29,14 +29,15 @@ export const nav = [
   { href: "/", label: "Home", num: "01" },
   { href: "/works", label: "Works", num: "02" },
   { href: "/shop", label: "Shop", num: "03" },
-  { href: "/about", label: "About", num: "04" },
-  { href: "/commissions", label: "Commissions", num: "05" },
-  { href: "/contact", label: "Contact", num: "06" },
+  { href: "/prints", label: "Prints", num: "04" },
+  { href: "/about", label: "About", num: "05" },
+  { href: "/commissions", label: "Commissions", num: "06" },
+  { href: "/contact", label: "Contact", num: "07" },
 ] as const;
 
 export const socials = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "Facebook", href: "https://facebook.com" },
+  { label: "Instagram", href: "https://www.instagram.com/azeezatarts" },
+  { label: "Facebook", href: "https://www.facebook.com/share/1JNFGQQ6Ci/" },
   { label: "TikTok", href: "https://www.tiktok.com/@azeezarts" },
   { label: "WhatsApp", href: whatsappLink("Hello Azeezarts, I would like to know more about your paintings.") },
 ] as const;
@@ -48,12 +49,12 @@ export const socials = [
  */
 export const heroSlugs = [
   "indigo-morning",
-  "silver-lashes",
-  "crimson-crown",
-  "golden-hour",
-  "sunday-companion",
+  "untitled-2",
+  "serene",
+  "sienna",
+  "companion",
   "over-the-shoulder",
-  "field-of-light",
+  "meadow",
 ] as const;
 
 export const commissionSteps = [
@@ -103,15 +104,6 @@ export type Photo = {
   alt?: string;
 };
 
-/** The large portrait beside the biography on /about. */
-export const artistPortrait: Photo = {
-  label: "Azeez in the studio",
-  ratio: "0.75 / 1",
-  tone: "#b9893f",
-  src: "/studio/artist-easel.jpg",
-  alt: "The artist at the easel, brush in hand, beside a painting of a woman in a red gele",
-};
-
 /** The studio frame beside the studio note on the home page. */
 export const studioPortrait: Photo = {
   label: "At the easel",
@@ -134,20 +126,20 @@ export const studioShots: Photo[] = [
     ratio: "2.097 / 1",
     tone: "#b0122a",
     src: "/studio/detail-red-gele.jpg",
-    alt: "Close detail of the glossy folds of a red gele from Crimson Crown",
+    alt: "Close detail of the glossy folds of a red gele from the painting Serene",
   },
   {
     label: "Detail — meadow",
     ratio: "0.733 / 1",
     tone: "#cdbf5a",
     src: "/studio/detail-field.jpg",
-    alt: "Close detail of wildflowers in the meadow of Field of Light",
+    alt: "Close detail of wildflowers in the meadow of the painting Meadow",
   },
   {
     label: "Detail — the bow",
     ratio: "0.688 / 1",
     tone: "#a82a2a",
     src: "/studio/detail-bow.jpg",
-    alt: "Close detail of the knotted red gele in Silver Lashes",
+    alt: "Close detail of the knotted red gele in the painting Untitled",
   },
 ];

@@ -6,7 +6,7 @@ import { whatsappLink, commissionSizes, commissionSteps } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Commissions",
   description:
-    "Commission an original painting from Azeez. Four stages from conversation to delivery, with sizes and prices.",
+    "Commission an original painting from Azeezat. Four stages from conversation to delivery, with sizes and prices.",
 };
 
 export default function CommissionsPage() {
