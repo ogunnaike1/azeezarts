@@ -113,6 +113,15 @@ export const studioPortrait: Photo = {
   alt: "The artist smiling in the studio next to a painting of a woman in a red gele",
 };
 
+/** A second, relaxed portrait of the artist, shown on the About page. */
+export const artistSelfie: Photo = {
+  label: "Azeezat",
+  ratio: "1.333 / 1",
+  tone: "#8a6a4a",
+  src: "/studio/artist-selfie.jpg",
+  alt: "A smiling-eyed portrait of the artist in a black headwrap and white ribbed top, an abstract painting behind her",
+};
+
 export const studioShots: Photo[] = [
   {
     label: "Detail — striped gele",

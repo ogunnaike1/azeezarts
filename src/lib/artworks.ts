@@ -53,7 +53,7 @@ export const artworks: Artwork[] = [
   {
     slug: "companion",
     title: "Companion",
-    year: 2025,
+    year: 2026,
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
     price: 270_000,
@@ -77,7 +77,7 @@ export const artworks: Artwork[] = [
   {
     slug: "sienna",
     title: "Sienna",
-    year: 2025,
+    year: 2026,
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
     price: 250_000,
@@ -101,14 +101,14 @@ export const artworks: Artwork[] = [
   {
     slug: "serene",
     title: "Serene",
-    year: 2025,
+    year: 2026,
     medium: "Oil on canvas",
     dims: "20 × 24 in · 51 × 61 cm",
     price: 170_000,
     category: "Portrait",
     series: "Gele",
     status: "Available",
-    ratio: "0.815 / 1",
+    ratio: "0.814 / 1",
     tone: "#1f7f93",
     pigment: "Alizarin crimson",
     images: [
@@ -147,6 +147,29 @@ export const artworks: Artwork[] = [
     featured: true,
   },
   {
+    slug: "aya-oba",
+    title: "Aya Oba",
+    year: 2026,
+    medium: "Oil on canvas",
+    dims: "10 × 12 in · 25 × 30 cm",
+    price: null,
+    category: "Portrait",
+    series: "Gele",
+    status: "Available",
+    ratio: "0.745 / 1",
+    tone: "#5f80c8",
+    pigment: "Cobalt blue",
+    images: [
+      {
+        url: "/artwork/aya-oba.jpg",
+        role: "primary",
+        alt: "A woman in profile looks down, wearing a tall blue and white striped gele, a gold earring and a red bead necklace against a soft blue ground",
+      },
+    ],
+    story:
+      "A woman in profile beneath a tall gele striped in blue and white, her gaze lowered, a string of red beads at her neck.",
+  },
+  {
     slug: "together-alone",
     title: "Together, Alone",
     year: 2025,
@@ -173,7 +196,7 @@ export const artworks: Artwork[] = [
   {
     slug: "untitled-2",
     title: "Untitled",
-    year: 2025,
+    year: 2026,
     medium: "Oil on canvas",
     dims: "20 × 24 in · 51 × 61 cm",
     price: null,
@@ -250,7 +273,7 @@ export const artworks: Artwork[] = [
     category: "Portrait",
     series: "Figures",
     status: "Reserved",
-    ratio: "1.497 / 1",
+    ratio: "1.461 / 1",
     tone: "#d2522a",
     pigment: "Cadmium orange",
     images: [
@@ -264,21 +287,21 @@ export const artworks: Artwork[] = [
       "Two women lean together against an orange sky, one cupping a hand to whisper a secret. The figures are built from hundreds of short, rhythmic strokes, so the whole surface hums like woven cloth.",
   },
   {
-    slug: "lazy-afternoon",
-    title: "Lazy Afternoon",
+    slug: "peace-at-home",
+    title: "Peace at Home",
     year: 2025,
     medium: "Oil on canvas",
     dims: "Size on request",
     price: null,
     category: "Interior",
     series: "Figures",
-    status: "Available",
+    status: "Reserved",
     ratio: "0.655 / 1",
     tone: "#2f7a3a",
     pigment: "Sap green",
     images: [
       {
-        url: "/artwork/lazy-afternoon.jpg",
+        url: "/artwork/peace-at-home.jpg",
         role: "primary",
         alt: "A woman in a blue denim outfit lies upside down on a pink sofa with her legs in the air, in a room with a green wall, yellow curtains, a blue rug and a low wooden table",
       },
@@ -296,7 +319,7 @@ export const artworks: Artwork[] = [
     category: "Portrait",
     series: "Portraits",
     status: "Reserved",
-    ratio: "0.775 / 1",
+    ratio: "0.771 / 1",
     tone: "#2f9aa0",
     pigment: "Viridian",
     images: [

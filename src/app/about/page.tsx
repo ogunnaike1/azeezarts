@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PhotoSlot } from "@/components/PhotoSlot";
-import { studioPortrait, studioShots } from "@/lib/site";
+import { artistSelfie, studioPortrait, studioShots } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,6 +27,7 @@ export default function AboutPage() {
               label="Azeezat in the studio"
               sizes="(max-width: 1000px) 100vw, 46vw"
             />
+            <PhotoSlot {...artistSelfie} sizes="(max-width: 1000px) 100vw, 46vw" />
           </Reveal>
 
           <Reveal delay={0.12}>
