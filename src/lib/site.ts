@@ -53,7 +53,7 @@ export const heroSlugs = [
   "serene",
   "sienna",
   "companion",
-  "over-the-shoulder",
+  "beauty-in-black",
   "meadow",
 ] as const;
 
