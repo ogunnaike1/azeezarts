@@ -6,6 +6,8 @@ import { ArtworkCard } from "@/components/ArtworkCard";
 import {
   artworks,
   getArtwork,
+  formatPrice,
+  formatUsd,
   getRelated,
 } from "@/lib/artworks";
 import { whatsappLink } from "@/lib/site";
@@ -38,6 +40,17 @@ export default async function ArtworkPage({ params }: Params) {
     ["Medium", artwork.medium],
     ["Dimensions", artwork.dims],
     ["Series", artwork.series],
+    ["Status", artwork.status],
+    ...(artwork.price !== null && artwork.status !== "Sold"
+      ? ([
+          [
+            "Price",
+            artwork.priceUsd
+              ? `${formatPrice(artwork.price)} · ${formatUsd(artwork.priceUsd)}`
+              : formatPrice(artwork.price),
+          ],
+        ] as [string, string][])
+      : []),
     [
       "Framing",
       /framed/i.test(artwork.medium) ? "Framed" : "Unframed, ready to hang",

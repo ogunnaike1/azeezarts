@@ -48,7 +48,7 @@ export const socials = [
  * right across the arc; the middle one sits at the crown.
  */
 export const heroSlugs = [
-  "indigo-morning",
+  "aya-oba",
   "untitled-2",
   "serene",
   "sienna",

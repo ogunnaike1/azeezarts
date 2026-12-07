@@ -25,6 +25,8 @@ export type Artwork = {
   dims: string;
   /** Price in whole Nigerian naira. Works that are not for sale use `null`. */
   price: number | null;
+  /** Price in US dollars, shown beside the naira price when set. */
+  priceUsd?: number;
   category: ArtworkCategory;
   series: string;
   status: ArtworkStatus;
@@ -57,6 +59,7 @@ export const artworks: Artwork[] = [
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
     price: 270_000,
+    priceUsd: 199,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -81,6 +84,7 @@ export const artworks: Artwork[] = [
     medium: "Oil on canvas",
     dims: "24 × 36 in · 61 × 91 cm",
     price: 250_000,
+    priceUsd: 184.20,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -105,6 +109,7 @@ export const artworks: Artwork[] = [
     medium: "Oil on canvas",
     dims: "20 × 24 in · 51 × 61 cm",
     price: 170_000,
+    priceUsd: 125.26,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -123,36 +128,13 @@ export const artworks: Artwork[] = [
     featured: true,
   },
   {
-    slug: "indigo-morning",
-    title: "Indigo Morning",
-    year: 2025,
-    medium: "Oil on canvas",
-    dims: "18 × 24 in · 46 × 61 cm",
-    price: 1_350_000,
-    category: "Portrait",
-    series: "Gele",
-    status: "Available",
-    ratio: "0.745 / 1",
-    tone: "#6f7fb0",
-    pigment: "Ultramarine",
-    images: [
-      {
-        url: "/artwork/indigo-morning.jpg",
-        role: "primary",
-        alt: "A woman in profile looks down, wearing a blue and white striped gele, a gold earring and a red bead necklace",
-      },
-    ],
-    story:
-      "A profile in blue stripes and coral beads. The painting is built from one colour family, so the warmth of the skin does all the talking.",
-    featured: true,
-  },
-  {
     slug: "aya-oba",
     title: "Aya Oba",
     year: 2026,
     medium: "Oil on canvas",
     dims: "12 × 16 in · 30 × 41 cm",
     price: 100_000,
+    priceUsd: 73.89,
     category: "Portrait",
     series: "Gele",
     status: "Available",
@@ -424,5 +406,12 @@ export function formatPrice(price: number | null): string {
     style: "currency",
     currency: "NGN",
     maximumFractionDigits: 0,
+  }).format(price);
+}
+
+export function formatUsd(price: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
   }).format(price);
 }
