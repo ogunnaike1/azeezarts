@@ -28,11 +28,12 @@ export function ArtworkCard({
           →
         </span>
       </Plate>
-      {artwork.price !== null && artwork.status === "Available" && (
-        <p className="mt-3 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
-          {artwork.title} · {formatPrice(artwork.price)}
-        </p>
-      )}
+      <p className="mt-3 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
+        {artwork.title} · {artwork.status}
+        {artwork.price !== null && artwork.status === "Available"
+          ? ` · ${formatPrice(artwork.price)}`
+          : ""}
+      </p>
     </Link>
   );
 }

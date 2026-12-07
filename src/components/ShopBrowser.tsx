@@ -38,11 +38,12 @@ export function ShopBrowser() {
                 {artwork.title}
               </Link>
             </h3>
-            {artwork.price !== null && artwork.status === "Available" && (
-              <p className="mt-1 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
-                {formatPrice(artwork.price)}
-              </p>
-            )}
+            <p className="mt-1 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
+              {artwork.status}
+              {artwork.price !== null && artwork.status === "Available"
+                ? ` · ${formatPrice(artwork.price)}`
+                : ""}
+            </p>
           </motion.article>
         ))}
       </div>
