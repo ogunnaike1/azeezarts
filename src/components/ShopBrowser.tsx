@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Plate } from "@/components/Plate";
-import { artworks, plateAlt, primaryImage } from "@/lib/artworks";
+import { artworks, formatPrice, plateAlt, primaryImage } from "@/lib/artworks";
 
 export function ShopBrowser() {
   return (
@@ -38,6 +38,11 @@ export function ShopBrowser() {
                 {artwork.title}
               </Link>
             </h3>
+            {artwork.price !== null && artwork.status === "Available" && (
+              <p className="mt-1 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
+                {formatPrice(artwork.price)}
+              </p>
+            )}
           </motion.article>
         ))}
       </div>

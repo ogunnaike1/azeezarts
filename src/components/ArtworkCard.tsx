@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plate } from "@/components/Plate";
-import { plateAlt, primaryImage, type Artwork } from "@/lib/artworks";
+import { formatPrice, plateAlt, primaryImage, type Artwork } from "@/lib/artworks";
 
 /** A painting on its own, no caption: the image links to the work's page. */
 export function ArtworkCard({
@@ -28,6 +28,11 @@ export function ArtworkCard({
           →
         </span>
       </Plate>
+      {artwork.price !== null && artwork.status === "Available" && (
+        <p className="mt-3 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
+          {artwork.title} · {formatPrice(artwork.price)}
+        </p>
+      )}
     </Link>
   );
 }
