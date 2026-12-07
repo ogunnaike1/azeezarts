@@ -152,8 +152,8 @@ export const artworks: Artwork[] = [
       "A woman in profile beneath a tall gele striped in blue and white, her gaze lowered, a string of red beads at her neck.",
   },
   {
-    slug: "together-alone",
-    title: "Together, Alone",
+    slug: "friends",
+    title: "Friends",
     year: 2025,
     medium: "Oil on canvas",
     dims: "36 × 24 in · 91 × 61 cm",
@@ -166,7 +166,7 @@ export const artworks: Artwork[] = [
     pigment: "Cadmium orange",
     images: [
       {
-        url: "/artwork/together-alone.jpg",
+        url: "/artwork/friends.jpg",
         role: "primary",
         alt: "Four faceless figures on a green sofa in an orange room, three of them looking into their phones, the fourth fading into the wall",
       },
