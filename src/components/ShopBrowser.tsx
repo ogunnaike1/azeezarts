@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { StatusBadge } from "@/components/StatusBadge";
 import { Plate } from "@/components/Plate";
 import { artworks, formatPrice, plateAlt, primaryImage } from "@/lib/artworks";
 
@@ -28,22 +29,25 @@ export function ShopBrowser() {
                 ratio={artwork.ratio}
                 sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
                 surfaceClassName="transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]"
-              />
-            </Link>
-            <h3 className="mt-4 font-display text-[21px] leading-tight">
-              <Link
-                href={`/works/${artwork.slug}`}
-                className="transition-colors duration-400 hover:text-accent"
               >
-                {artwork.title}
-              </Link>
-            </h3>
-            <p className="mt-1 font-mono text-[12px] tracking-[0.08em] text-ink-soft">
-              {artwork.status}
-              {artwork.price !== null && artwork.status === "Available"
-                ? ` · ${formatPrice(artwork.price)}`
-                : ""}
-            </p>
+                <StatusBadge status={artwork.status} />
+              </Plate>
+            </Link>
+            <div className="mt-4 flex items-baseline justify-between gap-4">
+              <h3 className="font-display text-[21px] leading-tight">
+                <Link
+                  href={`/works/${artwork.slug}`}
+                  className="transition-colors duration-400 hover:text-accent"
+                >
+                  {artwork.title}
+                </Link>
+              </h3>
+              {artwork.price !== null && artwork.status === "Available" && (
+                <p className="font-mono text-[13px] tracking-[0.06em]">
+                  {formatPrice(artwork.price)}
+                </p>
+              )}
+            </div>
           </motion.article>
         ))}
       </div>
