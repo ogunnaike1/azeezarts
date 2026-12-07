@@ -71,8 +71,7 @@ export default async function ArtworkPage({ params }: Params) {
           <ArtworkViewer artwork={artwork} />
 
           <div className="lg:sticky lg:top-[120px]">
-            <span className="eyebrow text-accent">{artwork.category}</span>
-            <h1 className="mt-4 font-display text-[clamp(34px,4.6vw,68px)] leading-[1.02] tracking-[-0.02em]">
+            <h1 className="font-display text-[clamp(34px,4.6vw,68px)] leading-[1.02] tracking-[-0.02em]">
               {artwork.title}
             </h1>
 
