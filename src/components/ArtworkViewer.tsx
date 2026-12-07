@@ -12,10 +12,10 @@ import {
 } from "@/lib/artworks";
 
 /** The three supporting views the detail page shows beneath the main plate. */
-const DETAIL_VIEWS: { role: ImageRole; label: string; origin: string }[] = [
-  { role: "detail", label: "Surface detail", origin: "28% 26%" },
-  { role: "in-situ", label: "On the studio wall", origin: "50% 50%" },
-  { role: "verso", label: "Signature & verso", origin: "78% 74%" },
+const DETAIL_VIEWS: { role: ImageRole; label: string }[] = [
+  { role: "detail", label: "Surface detail" },
+  { role: "in-situ", label: "On the studio wall" },
+  { role: "verso", label: "Signature & verso" },
 ];
 
 /**
@@ -29,6 +29,11 @@ export function ArtworkViewer({ artwork }: { artwork: Artwork }) {
   const frame = useRef<HTMLDivElement>(null);
 
   const primary = primaryImage(artwork);
+  /** Only real supporting photographs are shown, never crops of the main one. */
+  const extras = DETAIL_VIEWS.flatMap((view) => {
+    const shot = imageFor(artwork, view.role);
+    return shot ? [{ view, shot }] : [];
+  });
 
   const track = (e: React.MouseEvent) => {
     if (!zoomed || !frame.current) return;
@@ -85,46 +90,29 @@ export function ArtworkViewer({ artwork }: { artwork: Artwork }) {
         </Plate>
       </div>
 
-      <div className="mt-2.5 grid grid-cols-3 gap-2.5">
-        {DETAIL_VIEWS.map((view) => {
-          const shot = imageFor(artwork, view.role);
-          return (
+      {extras.length > 0 && (
+        <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+          {extras.map(({ view, shot }) => (
             <div
               key={view.role}
               className="painting relative aspect-square overflow-hidden border border-line"
               style={{ backgroundColor: artwork.tone }}
             >
-              {shot ? (
-                <Image
-            quality={90}
-                  src={shot.url}
-                  alt={shot.alt}
-                  fill
-                  sizes="(max-width: 1100px) 33vw, 16vw"
-                  className="object-cover"
-                />
-              ) : (
-                /* No supporting photograph yet — show a crop of the primary,
-                   and failing that the pigment on its own. */
-                primary && (
-                  <Image
-            quality={90}
-                    src={primary.url}
-                    alt={`${artwork.title} — ${view.label.toLowerCase()}`}
-                    fill
-                    sizes="(max-width: 1100px) 33vw, 16vw"
-                    className="scale-[2.2] object-cover"
-                    style={{ transformOrigin: view.origin }}
-                  />
-                )
-              )}
+              <Image
+                quality={90}
+                src={shot.url}
+                alt={shot.alt}
+                fill
+                sizes="(max-width: 1100px) 33vw, 16vw"
+                className="object-cover"
+              />
               <span className="absolute bottom-[7px] left-2 z-[3] bg-canvas/90 px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.18em]">
                 {view.label}
               </span>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
