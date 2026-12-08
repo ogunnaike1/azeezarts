@@ -38,5 +38,10 @@ export function printPrice(
   return printPrices[type][size][framing];
 }
 
-/** Every painting with a photograph can be ordered as a print. */
-export const printable: Artwork[] = artworks.filter((a) => (a.images?.length ?? 0) > 0);
+/** Works kept out of the print shop. */
+const notForPrint = new Set(["aya-oba"]);
+
+/** Every painting with a photograph can be ordered as a print, except those listed above. */
+export const printable: Artwork[] = artworks.filter(
+  (a) => (a.images?.length ?? 0) > 0 && !notForPrint.has(a.slug),
+);

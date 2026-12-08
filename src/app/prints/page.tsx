@@ -8,14 +8,14 @@ import { printable } from "@/lib/prints";
 export const metadata: Metadata = {
   title: "Art Prints",
   description:
-    "Art prints by Azeezat Arts on canvas or fine art paper, in three sizes, framed or unframed.",
+    "Art prints by Azeezarts on canvas or fine art paper, in three sizes, framed or unframed.",
 };
 
 export default function PrintsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Art prints by Azeezat Arts"
+        eyebrow="Art prints by Azeezarts"
         title="Prints"
         intro="Choose a painting, then pick a canvas or fine art paper print, a size and whether you want it framed."
       />

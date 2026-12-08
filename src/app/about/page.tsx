@@ -7,7 +7,7 @@ import { artistSelfie, studioPortrait, studioShots } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Ogunnaike Azeezat (Azeezat Arts) is a Nigerian painter exploring identity, beauty and emotion through figurative work and portraiture. Biography and practice.",
+    "Ogunnaike Azeezat (Azeezarts) is a Nigerian painter exploring identity, beauty and emotion through figurative work and portraiture. Biography and practice.",
 };
 
 export default function AboutPage() {
@@ -32,7 +32,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.12}>
             <p className="m-0 font-display text-[clamp(20px,2.2vw,29px)] leading-[1.45]">
-              Ogunnaike Azeezat, professionally known as Azeezat Arts, is a
+              Ogunnaike Azeezat, professionally known as Azeezarts, is a
               Nigerian visual artist born on 12 March 2006 in Ijebu-Ode, Ogun
               State.
             </p>

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!artwork) return { title: "Print not found" };
   return {
     title: `${artwork.title} — Art Print`,
-    description: `${artwork.title}, art print by Azeezat Arts on canvas or fine art paper.`,
+    description: `${artwork.title}, art print by Azeezarts on canvas or fine art paper.`,
   };
 }
 
@@ -47,7 +47,7 @@ export default async function PrintPage({ params }: Params) {
         />
 
         <div className="lg:sticky lg:top-[120px]">
-          <span className="eyebrow text-accent">Art Print by Azeezat Arts</span>
+          <span className="eyebrow text-accent">Art Print by Azeezarts</span>
           <h1 className="mt-4 font-display text-[clamp(34px,4.6vw,68px)] leading-[1.02] tracking-[-0.02em]">
             {artwork.title}
           </h1>
